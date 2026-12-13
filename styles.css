@@ -1,13 +1,13 @@
 /* Portfolio styles: light and dark themes, no external fonts or libraries. */
 :root {
   --bg: #f7f6f2; --surface: #ffffff; --band: #eeece5; --text: #1c1d1f; --muted: #5d6066;
-  --line: #dcd9cf; --accent: #1f6f5c; --accent-soft: #e1efe9; --code: #f0eee8;
+  --line: #dcd9cf; --accent: #1e3a8a; --accent-soft: #e0e7ff; --code: #f0eee8;
   --radius: 12px; --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
   color-scheme: light;
 }
 [data-theme="dark"] {
   --bg: #121416; --surface: #1a1d20; --band: #16191b; --text: #e8e8e6; --muted: #a2a6ab;
-  --line: #2c3035; --accent: #5fc4a5; --accent-soft: #1d332c; --code: #22262a;
+  --line: #2c3035; --accent: #93c5fd; --accent-soft: #1e2a4a; --code: #22262a;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
