@@ -8,8 +8,8 @@
 
   // ---- language: ?lang=vi|en, then the saved choice, then the browser language
   const titles = {
-    en: 'Nguyen Duy Truong · Backend Java & DevSecOps',
-    vi: 'Nguyễn Duy Trường · Backend Java & DevSecOps',
+    en: 'Nguyen Duy Truong · Backend Java & DevOps/DevSecOps',
+    vi: 'Nguyễn Duy Trường · Backend Java & DevOps/DevSecOps',
   };
   function setLang(lang) {
     root.dataset.lang = lang;
