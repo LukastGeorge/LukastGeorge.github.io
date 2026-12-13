@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Bilingual page: each text has <span lang="en"> and <span lang="vi">; CSS hides the inactive language. -->
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyen Duy Truong · Backend Java &amp; DevSecOps</title>
+  <meta name="description" content="Backend Java and DevSecOps intern candidate. ShiftGrab: 1,000 users, 50 slots, zero overbooking. GuardGate: a secure-by-default API gateway with a signed, scanned supply chain.">
+  <meta property="og:title" content="Nguyen Duy Truong · Backend Java & DevSecOps">
+  <meta property="og:description" content="Spring Boot, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Trivy, Semgrep, cosign.">
+  <meta property="og:image" content="assets/staff-open-shifts.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua tới nội dung</span></a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">nguyen<span>.</span>truong</a>
+    <nav aria-label="Sections">
+      <a href="#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+      <a href="#skills"><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></a>
+      <a href="#how"><span lang="en">How I work</span><span lang="vi">Cách làm việc</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="pill" id="lang-toggle" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
+      <button type="button" class="pill" id="theme-toggle" aria-label="Light / dark">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero wrap" id="top">
+    <p class="eyebrow"><span lang="en">Backend Java &amp; DevSecOps · Intern candidate</span><span lang="vi">Backend Java &amp; DevSecOps · Ứng viên thực tập</span></p>
+    <h1><span lang="en">Nguyen Duy Truong</span><span lang="vi">Nguyễn Duy Trường</span></h1>
+    <p class="lede">
+      <span lang="en">I build backend services that stay <b>correct under contention</b> and pipelines that
+        <b>fail the build instead of trusting good intentions</b>. Software Engineering student at Gia Dinh University
+        (GDU), graduating 2028.</span>
+      <span lang="vi">Mình xây dịch vụ backend <b>giữ được tính đúng đắn khi nhiều người tranh cùng lúc</b> và pipeline
+        <b>chặn build thay vì tin vào thiện chí</b>. Sinh viên Kỹ thuật phần mềm, Trường Đại học Gia Định (GDU),
+        dự kiến tốt nghiệp 2028.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projects"><span lang="en">See the projects</span><span lang="vi">Xem dự án</span></a>
+      <a class="btn" href="https://github.com/LukastGeorge" rel="noopener">GitHub</a>
+      <a class="btn" href="cv/resume.pdf"><span lang="en">Resume (PDF)</span><span lang="vi">CV (PDF, tiếng Anh)</span></a>
+    </div>
+    <dl class="stats" aria-label="Key numbers">
+      <div><dt>0</dt><dd><span lang="en">overbookings with 1,000 users racing for 50 slots</span><span lang="vi">lần vượt suất khi 1.000 người cùng giành 50 suất</span></dd></div>
+      <div><dt>138 → 0</dt><dd><span lang="en">503 errors after measured lock tuning</span><span lang="vi">lỗi 503 sau khi tinh chỉnh khóa có đo đạc</span></dd></div>
+      <div><dt>277</dt><dd><span lang="en">automated tests, 97% backend line coverage gated in CI</span><span lang="vi">test tự động, coverage dòng backend 97% có cổng chặn trong CI</span></dd></div>
+      <div><dt>10</dt><dd><span lang="en">CI gates in GuardGate, from SAST to signed-digest deploy</span><span lang="vi">cổng kiểm tra CI trong GuardGate, từ SAST tới deploy đúng digest đã ký</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="wrap" id="projects">
+    <h2><span lang="en">Projects</span><span lang="vi">Dự án</span></h2>
+
+    <!-- ShiftGrab -->
+    <article class="project">
+      <div class="project-head">
+        <div>
+          <p class="eyebrow"><span lang="en">Backend · concurrency · operations · v1.0</span><span lang="vi">Backend · xử lý đồng thời · vận hành · v1.0</span></p>
+          <h3>ShiftGrab</h3>
+          <p class="sub">
+            <span lang="en">Shift registration as a flash sale: managers publish shifts with a few slots, staff claim them the second
+              registration opens. No shift may be overbooked, nobody may hold overlapping shifts, weekly hour limits must hold,
+              across several server instances.</span>
+            <span lang="vi">Đăng ký ca làm như một đợt flash sale: quản lý đăng ca có ít suất, nhân viên giành suất ngay khi giờ
+              đăng ký mở. Không ca nào được vượt suất, không ai được giữ hai ca trùng giờ, giới hạn giờ mỗi tuần phải đúng,
+              trên nhiều server cùng lúc.</span>
+          </p>
+        </div>
+        <a class="btn small" href="https://github.com/LukastGeorge/shiftgrab" rel="noopener"><span lang="en">Repository →</span><span lang="vi">Mã nguồn →</span></a>
+      </div>
+      <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>Spring Modulith</li><li>PostgreSQL</li><li>Redis</li><li>Keycloak</li><li>Angular</li><li>Docker</li><li>Nginx</li><li>GitHub Actions</li><li>k6</li><li>Playwright</li></ul>
+
+      <figure class="shot wide">
+        <img src="assets/demo-live-claim.gif" alt="A colleague claims a shift on another device and this screen updates by itself" width="1280" height="720" loading="lazy">
+        <figcaption><span lang="en">A claim on one device updates every other screen live, across two backend instances (WebSocket fanned out through Redis).</span><span lang="vi">Giành ca trên một máy, mọi màn hình khác cập nhật ngay, xuyên qua hai backend (WebSocket phát qua Redis).</span></figcaption>
+      </figure>
+
+      <div class="cols">
+        <div>
+          <h4><span lang="en">Three layers against overbooking</span><span lang="vi">Ba lớp chống vượt suất</span></h4>
+          <ol class="steps">
+            <li><span lang="en"><b>Redis lock per user</b>, so rules that span several rows read a consistent state on any instance.</span><span lang="vi"><b>Khóa Redis theo người dùng</b>, để các luật trải trên nhiều dòng đọc được trạng thái nhất quán trên mọi instance.</span></li>
+            <li><span lang="en"><b>Conditional <code>UPDATE … WHERE booked &lt; max AND version = ?</code></b>: PostgreSQL's row lock orders claims on the same shift.</span><span lang="vi"><b>Câu <code>UPDATE … WHERE booked &lt; max AND version = ?</code> có điều kiện</b>: khóa dòng của PostgreSQL xếp hàng các lượt giành cùng một ca.</span></li>
+            <li><span lang="en"><b>Database constraints</b> as the last guard: partial <code>UNIQUE</code> and <code>EXCLUDE</code> on time ranges.</span><span lang="vi"><b>Ràng buộc database</b> là lớp gác cuối: partial <code>UNIQUE</code> và <code>EXCLUDE</code> trên khoảng thời gian.</span></li>
+            <li><span lang="en"><b>Fail fast</b>: bounded lock and pool waits return <code>503</code> with <code>Retry-After</code> instead of hanging.</span><span lang="vi"><b>Thất bại nhanh</b>: thời gian chờ khóa và pool có giới hạn, trả <code>503</code> kèm <code>Retry-After</code> thay vì treo request.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h4><span lang="en">Measured, then changed</span><span lang="vi">Đo trước, sửa sau</span></h4>
+          <p>
+            <span lang="en">The first k6 flash sale was correct but slow: a per-shift lock queued every request while holding a pooled
+              connection. Locking the user instead of the shift, with a connection budget:</span>
+            <span lang="vi">Lần flash sale k6 đầu tiên đúng nhưng chậm: khóa theo ca bắt mọi request xếp hàng trong khi giữ
+              connection của pool. Đổi sang khóa theo người dùng, kèm ngân sách connection:</span>
+          </p>
+          <table class="results">
+            <thead><tr><th></th><th><span lang="en">Before</span><span lang="vi">Trước</span></th><th><span lang="en">After</span><span lang="vi">Sau</span></th></tr></thead>
+            <tbody>
+              <tr><th><span lang="en">503 errors</span><span lang="vi">Lỗi 503</span></th><td>138</td><td>0</td></tr>
+              <tr><th><span lang="en">Server-side claim max</span><span lang="vi">Thời gian xử lý tối đa</span></th><td>6.4 s</td><td>1.26 s</td></tr>
+              <tr><th><span lang="en">Average pool wait</span><span lang="vi">Chờ pool trung bình</span></th><td>233 ms</td><td>≈ 1 ms</td></tr>
+              <tr><th><span lang="en">Overbooking</span><span lang="vi">Vượt suất</span></th><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li><span lang="en"><b>Tested at every level:</b> 186 backend tests on real PostgreSQL, Redis and Keycloak (Testcontainers), 87 web tests, Playwright E2E on the production stack, which found two real bugs before release.</span><span lang="vi"><b>Kiểm thử ở mọi tầng:</b> 186 test backend chạy trên PostgreSQL, Redis, Keycloak thật (Testcontainers), 87 test web, E2E bằng Playwright trên stack production, tìm ra hai lỗi thật trước khi phát hành.</span></li>
+        <li><span lang="en"><b>Reliable side effects:</b> transactional outbox, so e-mails are never lost and never sent for a rolled-back claim.</span><span lang="vi"><b>Tác vụ phụ tin cậy:</b> transactional outbox, nên email không bao giờ mất và không bao giờ gửi cho lượt giành đã bị rollback.</span></li>
+        <li><span lang="en"><b>Operable:</b> rolling deploys with smoke test and automatic rollback, Prometheus alerts, daily backups with a tested 15 s restore, runbooks, 11 ADRs.</span><span lang="vi"><b>Vận hành được:</b> rolling deploy có smoke test và tự rollback, cảnh báo Prometheus, backup hằng ngày đã thử khôi phục (15 giây), runbook, 11 ADR.</span></li>
+      </ul>
+
+      <div class="gallery">
+        <figure class="shot"><img src="assets/staff-open-shifts.png" alt="Open shifts for staff with live slot meters" width="1280" height="800" loading="lazy"><figcaption><span lang="en">Staff: open shifts, live slots</span><span lang="vi">Nhân viên: ca còn trống, suất trực tiếp</span></figcaption></figure>
+        <figure class="shot"><img src="assets/manager-shifts.png" alt="Manager's shift list with bookings" width="1280" height="800" loading="lazy"><figcaption><span lang="en">Manager: shifts and bookings</span><span lang="vi">Quản lý: ca và lượt đăng ký</span></figcaption></figure>
+        <figure class="shot"><img src="assets/grafana-overview.png" alt="Grafana dashboard with claim outcomes and latency" width="1280" height="800" loading="lazy"><figcaption><span lang="en">Grafana: claim outcomes and latency</span><span lang="vi">Grafana: kết quả giành ca và độ trễ</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- GuardGate -->
+    <article class="project">
+      <div class="project-head">
+        <div>
+          <p class="eyebrow"><span lang="en">Security · Kubernetes · supply chain</span><span lang="vi">Bảo mật · Kubernetes · chuỗi cung ứng</span></p>
+          <h3>GuardGate</h3>
+          <p class="sub">
+            <span lang="en">An API gateway and authentication service built secure by default. Every security claim in the
+              README is backed by a test or a CI gate, mapped to the OWASP Top 10.</span>
+            <span lang="vi">API gateway và dịch vụ xác thực, an toàn ngay từ cấu hình mặc định. Mọi khẳng định bảo mật trong
+              README đều có test hoặc cổng CI chứng minh, đối chiếu với OWASP Top 10.</span>
+          </p>
+        </div>
+        <a class="btn small" href="https://github.com/LukastGeorge/guardgate" rel="noopener"><span lang="en">Repository →</span><span lang="vi">Mã nguồn →</span></a>
+      </div>
+      <ul class="tags"><li>Java 21</li><li>Spring Boot 3</li><li>Spring Cloud Gateway</li><li>PostgreSQL</li><li>Redis</li><li>Helm</li><li>Kubernetes (k3d)</li><li>Semgrep</li><li>Gitleaks</li><li>Trivy</li><li>cosign</li><li>OWASP ZAP</li></ul>
+
+      <div class="cols">
+        <div>
+          <h4><span lang="en">Authentication that can actually revoke</span><span lang="vi">Xác thực thu hồi được thật</span></h4>
+          <ul class="points">
+            <li><span lang="en">JWT signed with <b>RS256</b>, 15-minute access tokens; refresh tokens stored only as SHA-256 hashes and rotated on every use.</span><span lang="vi">JWT ký bằng <b>RS256</b>, access token sống 15 phút; refresh token chỉ lưu dạng hash SHA-256 và xoay vòng sau mỗi lần dùng.</span></li>
+            <li><span lang="en"><b>Reuse detection</b>: replaying an old refresh token revokes the whole token family and raises an alert.</span><span lang="vi"><b>Phát hiện dùng lại</b>: gửi lại một refresh token cũ sẽ thu hồi cả họ token và bật cảnh báo.</span></li>
+            <li><span lang="en">Logout puts the token's <code>jti</code> on a Redis denylist that the gateway checks <b>fail-closed</b>.</span><span lang="vi">Đăng xuất đưa <code>jti</code> của token vào denylist trên Redis, gateway kiểm tra theo kiểu <b>fail-closed</b> (Redis lỗi thì chặn).</span></li>
+            <li><span lang="en">Atomic account lockout, identical errors and timing for unknown accounts, per-IP and per-user rate limits a spoofed <code>X-Forwarded-For</code> cannot reset.</span><span lang="vi">Khóa tài khoản nguyên tử, lỗi và thời gian phản hồi như nhau với tài khoản không tồn tại, rate limit theo IP và theo người dùng mà giả mạo <code>X-Forwarded-For</code> không reset được.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="en">A pipeline that fails the build</span><span lang="vi">Pipeline biết chặn build</span></h4>
+<pre class="diagram" aria-label="CI/CD pipeline">build + tests (Testcontainers)
+Semgrep SAST · Gitleaks (full history)
+Trivy fs · pin-check · actionlint
+Helm lint · kubeconform · policy tests
+        │
+        ▼
+images ×3 ─► Trivy ─► SBOM (CycloneDX)
+        │
+        ▼
+cosign sign + attest (keyless)
+        │
+        ▼
+staging (k3d + Helm): cosign verify
+  ─► deploy that exact digest
+  ─► smoke · NetworkPolicy · monitoring
+        │
+        ▼
+OWASP ZAP baseline ─► fail on High</pre>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li><span lang="en"><b>Least privilege:</b> non-root, read-only containers with all capabilities dropped; Pod Security <code>restricted</code>; default-deny NetworkPolicy; one Secret per component, so the internet-facing gateway never holds a signing key or database password.</span><span lang="vi"><b>Quyền tối thiểu:</b> container chạy non-root, chỉ đọc, bỏ mọi capability; Pod Security <code>restricted</code>; NetworkPolicy mặc định chặn hết; mỗi thành phần một Secret riêng, nên gateway hướng ra internet không bao giờ giữ khóa ký hay mật khẩu database.</span></li>
+        <li><span lang="en"><b>Supply chain:</b> every GitHub Action pinned by commit SHA, every image by digest, every downloaded binary by SHA-256; scanners run in jobs that cannot push or sign.</span><span lang="vi"><b>Chuỗi cung ứng:</b> mọi GitHub Action ghim theo commit SHA, mọi image theo digest, mọi file tải về theo SHA-256; công cụ quét chạy trong job không có quyền push hay ký.</span></li>
+        <li><span lang="en"><b>Observable attacks, private data:</b> metrics for failed logins, lockouts and token reuse, with unit-tested alert rules; labels never carry an e-mail, IP or user id.</span><span lang="vi"><b>Thấy được tấn công, giữ kín dữ liệu:</b> metric cho đăng nhập thất bại, khóa tài khoản, dùng lại token, luật cảnh báo có unit test; label không bao giờ chứa email, IP hay user id.</span></li>
+      </ul>
+
+      <figure class="shot wide">
+        <img src="assets/grafana-security.png" alt="Grafana dashboard of failed logins, lockouts, refresh-token reuse and blocked requests" width="1600" height="1000" loading="lazy">
+        <figcaption><span lang="en">Security dashboard: failed logins, lockouts, token reuse and blocked requests.</span><span lang="vi">Dashboard bảo mật: đăng nhập thất bại, khóa tài khoản, dùng lại token và request bị chặn.</span></figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></h2>
+      <p class="sub"><span lang="en">Each one is used in the code, tests or pipelines of the projects above.</span><span lang="vi">Mỗi kỹ năng đều được dùng thật trong code, test hoặc pipeline của các dự án trên.</span></p>
+      <div class="skills">
+        <article class="skill"><h3>Backend Java</h3><ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Cloud Gateway</li><li>Spring Modulith</li><li>Spring Data JPA</li><li>REST</li><li>WebSocket</li></ul></article>
+        <article class="skill"><h3><span lang="en">Data</span><span lang="vi">Dữ liệu</span></h3><ul class="tags"><li>PostgreSQL</li><li>Flyway</li><li>Redis</li><li>Redisson</li><li>Transactions</li><li>Constraints</li></ul></article>
+        <article class="skill"><h3><span lang="en">Security</span><span lang="vi">Bảo mật</span></h3><ul class="tags"><li>OAuth2 / OIDC</li><li>JWT (RS256)</li><li>Keycloak</li><li>Rate limiting</li><li>OWASP Top 10</li><li>CSP</li></ul></article>
+        <article class="skill"><h3>DevOps</h3><ul class="tags"><li>Docker</li><li>Compose</li><li>Kubernetes</li><li>Helm</li><li>Nginx</li><li>GitHub Actions</li><li>Linux</li></ul></article>
+        <article class="skill"><h3>DevSecOps</h3><ul class="tags"><li>Semgrep</li><li>CodeQL</li><li>Gitleaks</li><li>Trivy</li><li>OWASP ZAP</li><li>cosign</li><li>SBOM</li></ul></article>
+        <article class="skill"><h3><span lang="en">Testing &amp; observability</span><span lang="vi">Kiểm thử &amp; giám sát</span></h3><ul class="tags"><li>JUnit 5</li><li>Mockito</li><li>Testcontainers</li><li>Playwright</li><li>k6</li><li>Prometheus</li><li>Grafana</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="wrap" id="how">
+    <h2><span lang="en">How I work</span><span lang="vi">Cách làm việc</span></h2>
+    <div class="how">
+      <div>
+        <h3><span lang="en">Decide on paper first</span><span lang="vi">Quyết định trên giấy trước</span></h3>
+        <p><span lang="en">One-pager, requirements, design, then code. Every significant choice is an Architecture Decision Record with the options I rejected and why.</span><span lang="vi">One-pager, yêu cầu, thiết kế, rồi mới code. Mỗi lựa chọn quan trọng là một Architecture Decision Record, ghi cả phương án đã loại và lý do.</span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Measure before changing</span><span lang="vi">Đo trước khi sửa</span></h3>
+        <p><span lang="en">Load tests checked against the database, not just HTTP codes. The ShiftGrab fix came from measuring pool waits, not from guessing.</span><span lang="vi">Test tải được đối chiếu với database, không chỉ nhìn mã HTTP. Cách sửa của ShiftGrab đến từ việc đo thời gian chờ pool, không phải đoán.</span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Prove every claim</span><span lang="vi">Chứng minh mọi khẳng định</span></h3>
+        <p><span lang="en">If a README says a control exists, a test or a CI gate checks it. GuardGate even tests that its docs only mention files that exist.</span><span lang="vi">README nói có một biện pháp bảo vệ thì phải có test hoặc cổng CI kiểm tra nó. GuardGate còn test để tài liệu chỉ nhắc tới file có thật.</span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Small, reviewable changes</span><span lang="vi">Thay đổi nhỏ, dễ review</span></h3>
+        <p><span lang="en">Feature branches, Conventional Commits, pull requests with required checks. No secrets in code, logs or history.</span><span lang="vi">Nhánh theo tính năng, Conventional Commits, pull request có check bắt buộc. Không có secret trong code, log hay lịch sử git.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band" id="contact">
+    <div class="wrap contact">
+      <h2><span lang="en">Contact</span><span lang="vi">Liên hệ</span></h2>
+      <p class="sub"><span lang="en">Looking for a Backend Java or DevOps/DevSecOps internship.</span><span lang="vi">Đang tìm vị trí thực tập Backend Java hoặc DevOps/DevSecOps.</span></p>
+      <ul class="links">
+        <li><a href="mailto:truongnguyen150706@gmail.com">truongnguyen150706@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/" rel="noopener">linkedin.com/in/truong-nguyen-8101703b9/</a></li>
+        <li><a href="https://github.com/LukastGeorge" rel="noopener">github.com/LukastGeorge</a></li>
+        <li><a href="cv/resume.pdf"><span lang="en">Resume (PDF)</span><span lang="vi">CV (PDF, tiếng Anh)</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot"><span lang="en">© 2026 Nguyen Duy Truong · Static page, no tracking.</span><span lang="vi">© 2026 Nguyễn Duy Trường · Trang tĩnh, không theo dõi người xem.</span></footer>
+</body>
+</html>

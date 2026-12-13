@@ -1,0 +1,94 @@
+%-------------------------
+% Resume: classic one-page serif layout (bold caps name, centered contacts, ruled section headings).
+% Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX), needed for the Vietnamese name.
+% Keep the text identical to resume.html, which is used to print resume.pdf without LaTeX.
+%
+% Public version: no phone number (this file is published with the portfolio).
+%-------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[a4paper,top=0.55in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}   % Times-like serif, has Vietnamese glyphs
+\setmonofont{TeX Gyre Cursor}   % Courier-like, for links and code
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+
+% Section heading: bold caps, rule underneath
+\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Bullet lists
+\setlist[itemize]{leftmargin=0.3in, itemsep=1pt, topsep=1pt, parsep=0pt}
+
+% \entry{Name}{Date}: bold name on the left, date on the right
+\newcommand{\entry}[2]{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+  \end{tabular*}\\[-1pt]%
+}
+\newcommand{\sep}{\enspace|\enspace}
+\newcommand{\link}[2]{\href{#1}{\small\texttt{#2}}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\fontsize{25}{28}\selectfont\bfseries NGUYỄN DUY TRƯỜNG} \\[3pt]
+  \textbf{Backend Developer (Java / Spring Boot) \& DevSecOps} \\[5pt]
+  Ho Chi Minh City, Vietnam \sep \href{mailto:truongnguyen150706@gmail.com}{truongnguyen150706@gmail.com} \\[1pt]
+  \link{https://github.com/LukastGeorge}{github.com/LukastGeorge} \sep
+  \link{https://lukastgeorge.github.io}{lukastgeorge.github.io}
+\end{center}
+
+
+%-----------PROJECTS-----------
+\section{Selected Projects}
+
+\entry{ShiftGrab}{Nov 2026}
+\textit{Java 21, Spring Boot 4, PostgreSQL, Redis, Keycloak, Docker} \sep
+\link{https://github.com/LukastGeorge/shiftgrab}{github.com/LukastGeorge/shiftgrab}
+\begin{itemize}
+  \item Built a \textbf{modular-monolith shift-claiming backend} (Spring Modulith); a k6 flash sale of \textbf{1,000 users for 50 slots} on two instances behind Nginx booked exactly 50, with \textbf{zero overbooking}.
+  \item Prevented overbooking with \textbf{three independently tested layers}: a per-user Redis lock, a version-checked conditional \texttt{UPDATE}, and PostgreSQL constraints (partial \texttt{UNIQUE}, \texttt{EXCLUDE} on time ranges).
+  \item Measured a slow flash sale and replaced the per-shift lock with a per-user lock and a connection budget: \textbf{503 errors 138 $\rightarrow$ 0}, worst-case server time \textbf{6.4\,s $\rightarrow$ 1.26\,s}.
+  \item Wrote \textbf{277 automated tests} (JUnit 5, Testcontainers, Playwright E2E) with \textbf{97\% backend line coverage} gated in CI; shipped v1.0 with CodeQL, Trivy, SBOM, rolling deploys and automatic rollback.
+\end{itemize}
+
+\vspace{4pt}
+\entry{GuardGate}{Nov 2026}
+\textit{Java 21, Spring Cloud Gateway, Redis, Kubernetes, Helm} \sep
+\link{https://github.com/LukastGeorge/guardgate}{github.com/LukastGeorge/guardgate}
+\begin{itemize}
+  \item Implemented \textbf{stateless JWT (RS256) authentication} with refresh-token rotation and \textbf{reuse detection that revokes the whole token family}; logout denylists the \texttt{jti} in Redis (fail-closed).
+  \item Hardened login against brute force: \textbf{atomic account lockout}, identical errors and timing for unknown accounts, and per-IP/per-user rate limits that a spoofed \texttt{X-Forwarded-For} cannot reset.
+  \item Built a \textbf{DevSecOps pipeline that fails the build} on Semgrep, Gitleaks, Trivy and ZAP findings; Actions pinned by SHA, images by digest and \textbf{signed keyless with cosign} plus an SBOM.
+  \item Deployed to \textbf{Kubernetes with Helm}: Pod Security \texttt{restricted}, default-deny NetworkPolicies, one Secret per component; staging deploys exactly the verified image digest.
+\end{itemize}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+
+\entry{Gia Dinh University}{2024 -- Present}
+Bachelor's program in Software Engineering (Expected 2028)
+
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+
+\textbf{Languages:} Java, SQL, TypeScript, Bash, Python \\[1pt]
+\textbf{Backend \& Security:} Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket, OAuth2/OIDC, JWT, Keycloak \\[1pt]
+\textbf{Data:} PostgreSQL, Redis, Flyway \\[1pt]
+\textbf{DevOps \& DevSecOps:} Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux, Trivy, Semgrep, Gitleaks, CodeQL, OWASP ZAP, cosign \\[1pt]
+\textbf{Testing \& Observability:} JUnit 5, Mockito, Testcontainers, Playwright, k6, Prometheus, Grafana
+
+\end{document}

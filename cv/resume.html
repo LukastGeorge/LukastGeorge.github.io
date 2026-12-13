@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  HTML copy of resume.tex (classic serif layout: bold caps name, centered contacts, ruled section headings).
+  Used only to print resume.pdf without LaTeX: see ../README.md. Keep the text identical to resume.tex.
+  Public version: no phone number. The PHONE comment in the header marks where the private full version adds it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nguyen Duy Truong - Resume</title>
+<style>
+  @page { size: A4; margin: 0.55in 0.6in 0.5in; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #000; background: #fff;
+    font-family: "TeX Gyre Termes", "Times New Roman", Times, serif;
+    font-size: 11.5pt; line-height: 1.3;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "TeX Gyre Cursor", "Courier New", Courier, monospace; font-size: 10pt; }
+
+  header { text-align: center; margin-bottom: 14pt; }
+  h1 { font-size: 25pt; font-weight: 700; text-transform: uppercase; margin: 0 0 3pt; letter-spacing: .2pt; }
+  .headline { font-weight: 700; margin: 0 0 6pt; }
+  header p { margin: 2pt 0 0; font-size: 11pt; }
+  .sep { margin: 0 .55em; }
+
+  h2 {
+    font-size: 12.5pt; font-weight: 700; text-transform: uppercase;
+    margin: 12pt 0 6pt; padding-bottom: 6pt; border-bottom: 0.8pt solid #000;
+  }
+  .entry { margin-bottom: 6pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .row .date { white-space: nowrap; font-size: 11pt; }
+  .name { font-weight: 700; font-size: 12pt; }
+  .meta { font-style: italic; font-size: 11pt; }
+  .meta .mono { font-size: 9.5pt; white-space: nowrap; }
+  ul { margin: 1pt 0 0; padding-left: 0.32in; }
+  li { margin: 0 0 2.5pt; padding-left: 2pt; }
+  code { font-family: "TeX Gyre Cursor", "Courier New", Courier, monospace; font-size: 10pt; }
+  .skills p { margin: 0 0 2pt; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Nguyễn Duy Trường</h1>
+    <p class="headline">Backend Developer (Java / Spring Boot) &amp; DevSecOps</p>
+    <p>Ho Chi Minh City, Vietnam<span class="sep">|</span><!--PHONE--><a href="mailto:truongnguyen150706@gmail.com">truongnguyen150706@gmail.com</a></p>
+    <p class="mono"><a href="https://github.com/LukastGeorge">github.com/LukastGeorge</a><span class="sep">|</span><a href="https://lukastgeorge.github.io">lukastgeorge.github.io</a></p>
+  </header>
+
+  <h2>Selected Projects</h2>
+
+  <div class="entry">
+    <div class="row"><span class="name">ShiftGrab</span><span class="date">Nov 2026</span></div>
+    <div class="meta">Java 21, Spring Boot 4, PostgreSQL, Redis, Keycloak, Docker<span class="sep">|</span><a class="mono" href="https://github.com/LukastGeorge/shiftgrab">github.com/LukastGeorge/shiftgrab</a></div>
+    <ul>
+      <li>Built a <b>modular-monolith shift-claiming backend</b> (Spring Modulith); a k6 flash sale of <b>1,000 users for 50 slots</b> on two instances behind Nginx booked exactly 50, with <b>zero overbooking</b>.</li>
+      <li>Prevented overbooking with <b>three independently tested layers</b>: a per-user Redis lock, a version-checked conditional <code>UPDATE</code>, and PostgreSQL constraints (partial <code>UNIQUE</code>, <code>EXCLUDE</code> on time ranges).</li>
+      <li>Measured a slow flash sale and replaced the per-shift lock with a per-user lock and a connection budget: <b>503 errors 138 → 0</b>, worst-case server time <b>6.4 s → 1.26 s</b>.</li>
+      <li>Wrote <b>277 automated tests</b> (JUnit 5, Testcontainers, Playwright E2E) with <b>97% backend line coverage</b> gated in CI; shipped v1.0 with CodeQL, Trivy, SBOM, rolling deploys and automatic rollback.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="name">GuardGate</span><span class="date">Nov 2026</span></div>
+    <div class="meta">Java 21, Spring Cloud Gateway, Redis, Kubernetes, Helm<span class="sep">|</span><a class="mono" href="https://github.com/LukastGeorge/guardgate">github.com/LukastGeorge/guardgate</a></div>
+    <ul>
+      <li>Implemented <b>stateless JWT (RS256) authentication</b> with refresh-token rotation and <b>reuse detection that revokes the whole token family</b>; logout denylists the <code>jti</code> in Redis (fail-closed).</li>
+      <li>Hardened login against brute force: <b>atomic account lockout</b>, identical errors and timing for unknown accounts, and per-IP/per-user rate limits that a spoofed <code>X-Forwarded-For</code> cannot reset.</li>
+      <li>Built a <b>DevSecOps pipeline that fails the build</b> on Semgrep, Gitleaks, Trivy and ZAP findings; Actions pinned by SHA, images by digest and <b>signed keyless with cosign</b> plus an SBOM.</li>
+      <li>Deployed to <b>Kubernetes with Helm</b>: Pod Security <code>restricted</code>, default-deny NetworkPolicies, one Secret per component; staging deploys exactly the verified image digest.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><span class="name">Gia Dinh University</span><span class="date">2024 – Present</span></div>
+    <div>Bachelor's program in Software Engineering (Expected 2028)</div>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Languages:</b> Java, SQL, TypeScript, Bash, Python</p>
+    <p><b>Backend &amp; Security:</b> Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket, OAuth2/OIDC, JWT, Keycloak</p>
+    <p><b>Data:</b> PostgreSQL, Redis, Flyway</p>
+    <p><b>DevOps &amp; DevSecOps:</b> Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux, Trivy, Semgrep, Gitleaks, CodeQL, OWASP ZAP, cosign</p>
+    <p><b>Testing &amp; Observability:</b> JUnit 5, Mockito, Testcontainers, Playwright, k6, Prometheus, Grafana</p>
+  </div>
+</body>
+</html>
