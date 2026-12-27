@@ -9,7 +9,7 @@ DevOps/DevSecOps. No build step, no JavaScript libraries, no tracking.
 |---|---|
 | `index.html` | Portfolio content, both languages side by side (`<span lang="en">` / `<span lang="vi">`) |
 | `styles.css` | Layout, light and dark themes |
-| `main.js` | Language (EN/VI) and theme toggles, flash sale simulation, contact form (opens a `mailto:` draft, no server), screenshot viewer |
+| `main.js` | Language (EN/VI) and theme toggles, flash sale simulation, contact form (opens a `mailto:` draft, no server), screenshot viewer, scroll motion (off when the system asks for reduced motion) |
 | `assets/` | Portrait, screenshots copied from ShiftGrab and GuardGate, self-hosted fonts; licences in `assets/THIRD_PARTY.md` |
 | `cv/resume.tex` | The resume in LaTeX. Compile with **XeLaTeX** (needed for the Vietnamese name), e.g. on Overleaf |
 | `cv/resume.html` | Same text and layout in HTML, used to print a PDF without LaTeX |
