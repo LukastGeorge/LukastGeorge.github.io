@@ -9,10 +9,10 @@
   <meta property="og:title" content="Nguyen Duy Truong · Backend Java & DevOps/DevSecOps">
   <meta property="og:description" content="Spring Boot, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Trivy, Semgrep, cosign.">
   <meta property="og:image" content="assets/staff-open-shifts.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314243f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="main.js?v=3" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236e1c2e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="main.js?v=4" defer></script>
 </head>
 <body>
 <!-- Icons: Simple Icons (CC0) and Lucide (ISC). See assets/THIRD_PARTY.md -->
@@ -58,8 +58,9 @@
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span lang="en">Nguyen Duy Truong</span><span lang="vi">Nguyễn Duy Trường</span></a>
+    <a class="brand" href="#top"><img src="assets/avatar-small.jpg" alt="" width="36" height="36"><span lang="en">Nguyen Duy Truong</span><span lang="vi">Nguyễn Duy Trường</span></a>
     <nav aria-label="Sections">
+      <a href="#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
       <a href="#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
       <a href="#skills"><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></a>
       <a href="#how"><span lang="en">How I work</span><span lang="vi">Cách làm việc</span></a>
@@ -81,33 +82,40 @@
         <p class="role"><span lang="en">Backend Java and DevOps/DevSecOps intern candidate</span><span lang="vi">Ứng viên thực tập Backend Java và DevOps/DevSecOps</span></p>
         <p class="lede">
           <span lang="en">I build backend services that stay correct under contention, and pipelines that fail the build instead of
-            trusting good intentions. Software Engineering student at Gia Dinh University (GDU), graduating 2028.</span>
+            trusting good intentions.</span>
           <span lang="vi">Mình xây dịch vụ backend giữ được tính đúng đắn khi nhiều người tranh cùng lúc, và pipeline chặn build
-            thay vì tin vào thiện chí. Sinh viên Kỹ thuật phần mềm, Trường Đại học Gia Định (GDU), dự kiến tốt nghiệp 2028.</span>
+            thay vì tin vào thiện chí.</span>
         </p>
         <div class="cta">
           <a class="btn primary" href="#contact"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg><span lang="en">Contact me</span><span lang="vi">Liên hệ</span></a>
           <a class="btn" href="cv/resume.pdf"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-file-text"/></svg><span lang="en">Resume (PDF)</span><span lang="vi">CV (PDF, tiếng Anh)</span></a>
           <a class="btn" href="https://github.com/LukastGeorge" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         </div>
+        <dl class="stats">
+          <div><dt>277</dt><dd><span lang="en">automated tests in ShiftGrab</span><span lang="vi">test tự động trong ShiftGrab</span></dd></div>
+          <div><dt>10</dt><dd><span lang="en">CI gates in GuardGate</span><span lang="vi">cổng CI trong GuardGate</span></dd></div>
+          <div><dt>0</dt><dd><span lang="en">overbooked slots, 1,000 users</span><span lang="vi">suất bị vượt, 1.000 người giành</span></dd></div>
+        </dl>
       </div>
+      <div class="frame"><img src="assets/portrait.jpg" alt="Nguyễn Duy Trường" width="950" height="946" fetchpriority="high"></div>
+    </div>
+  </section>
 
-      <!-- Simulation of the flash sale that ShiftGrab solves; logic in main.js -->
-      <div class="sim" id="sim">
-        <h2><span lang="en">1,000 people race for 50 slots</span><span lang="vi">1.000 người cùng giành 50 suất</span></h2>
-        <div class="modes" role="group">
-          <button type="button" data-mode="safe" aria-pressed="true"><span lang="en">Atomic update</span><span lang="vi">Cập nhật nguyên tử</span></button>
-          <button type="button" data-mode="naive" aria-pressed="false"><span lang="en">Check, then write</span><span lang="vi">Kiểm tra rồi mới ghi</span></button>
-        </div>
-        <pre class="sql"><code data-code="safe">UPDATE shift SET booked = booked + 1
-WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift.booked &lt; shift.max)
-  save(shift.booked + 1);</code></pre>
-        <canvas id="crowd" role="img" aria-label="1,000 requests"></canvas>
-        <div class="slots" id="slots" aria-hidden="true"></div>
-        <p class="outcome"><b id="booked">0</b><span id="verdict" aria-live="polite"></span></p>
-        <button type="button" class="replay" id="replay"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span lang="en">Run again</span><span lang="vi">Chạy lại</span></button>
-        <p class="note"><span lang="en">Simulated in your browser. The real k6 run against ShiftGrab, on two backend instances, booked exactly 50.</span><span lang="vi">Mô phỏng ngay trong trình duyệt. Lần chạy k6 thật với ShiftGrab, trên hai backend, đặt đúng 50 suất.</span></p>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2><span lang="en">About me</span><span lang="vi">Giới thiệu</span></h2>
+        <p><span lang="en">I am a Software Engineering student in Ho Chi Minh City. I write Java backends, then build the pipelines that test, scan and deploy them. The two projects below cover both sides.</span><span lang="vi">Mình là sinh viên Kỹ thuật phần mềm ở TP. Hồ Chí Minh. Mình viết backend bằng Java, rồi dựng luôn pipeline để kiểm thử, quét lỗi bảo mật và triển khai. Hai dự án bên dưới thể hiện cả hai mảng này.</span></p>
       </div>
+      <dl>
+        <div><dt><span lang="en">Looking for</span><span lang="vi">Đang tìm</span></dt><dd><span lang="en">Backend Java or DevOps/DevSecOps internship</span><span lang="vi">Thực tập Backend Java hoặc DevOps/DevSecOps</span></dd></div>
+        <div><dt><span lang="en">Location</span><span lang="vi">Nơi ở</span></dt><dd><span lang="en">Ho Chi Minh City, Vietnam</span><span lang="vi">TP. Hồ Chí Minh</span></dd></div>
+        <div><dt><span lang="en">University</span><span lang="vi">Trường</span></dt><dd><span lang="en">Gia Dinh University (GDU)</span><span lang="vi">Đại học Gia Định (GDU)</span></dd></div>
+        <div><dt><span lang="en">Studying</span><span lang="vi">Thời gian học</span></dt><dd><span lang="en">2024 to 2028 (expected)</span><span lang="vi">2024 đến 2028 (dự kiến)</span></dd></div>
+        <div><dt><span lang="en">Languages I code in</span><span lang="vi">Ngôn ngữ lập trình</span></dt><dd>Java, SQL, TypeScript, Bash, Python</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:truongnguyen150706@gmail.com">truongnguyen150706<wbr>@gmail.com</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -133,10 +141,26 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
       </div>
       <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>Spring Modulith</li><li>PostgreSQL</li><li>Redis</li><li>Keycloak</li><li>Angular</li><li>Docker</li><li>Nginx</li><li>GitHub Actions</li><li>k6</li><li>Playwright</li></ul>
 
-      <figure class="shot wide">
-        <a class="zoom" href="assets/demo-live-claim-trimmed.gif"><img src="assets/demo-live-claim-trimmed.gif" alt="A colleague claims a shift on another device and this screen updates by itself" width="1280" height="720" loading="lazy"></a>
-        <figcaption><span lang="en">A claim on one device updates every other screen live, across two backend instances (WebSocket fanned out through Redis).</span><span lang="vi">Giành ca trên một máy, mọi màn hình khác cập nhật ngay, xuyên qua hai backend (WebSocket phát qua Redis).</span></figcaption>
-      </figure>
+      <!-- Simulation of the flash sale that ShiftGrab solves; logic in main.js -->
+      <div class="sim" id="sim">
+       <div class="sim-side">
+        <h4><span lang="en">1,000 people race for 50 slots</span><span lang="vi">1.000 người cùng giành 50 suất</span></h4>
+        <div class="modes" role="group">
+          <button type="button" data-mode="safe" aria-pressed="true"><span lang="en">Atomic update</span><span lang="vi">Cập nhật nguyên tử</span></button>
+          <button type="button" data-mode="naive" aria-pressed="false"><span lang="en">Check, then write</span><span lang="vi">Kiểm tra rồi mới ghi</span></button>
+        </div>
+        <pre class="sql"><code data-code="safe">UPDATE shift SET booked = booked + 1
+WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift.booked &lt; shift.max)
+  save(shift.booked + 1);</code></pre>
+        <p class="outcome"><b id="booked">0</b><span id="verdict" aria-live="polite"></span></p>
+        <button type="button" class="replay" id="replay"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span lang="en">Run it</span><span lang="vi">Chạy thử</span></button>
+        <p class="note"><span lang="en">Simulated in your browser. The real k6 run against ShiftGrab, on two backend instances, booked exactly 50.</span><span lang="vi">Mô phỏng ngay trong trình duyệt. Lần chạy k6 thật với ShiftGrab, trên hai backend, đặt đúng 50 suất.</span></p>
+       </div>
+       <div class="sim-plot">
+        <canvas id="crowd" role="img" aria-label="1,000 requests"></canvas>
+        <div class="slots" id="slots" aria-hidden="true"></div>
+       </div>
+      </div>
 
       <div class="cols">
         <div>
@@ -173,6 +197,11 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
         <li><span lang="en"><b>Reliable side effects:</b> transactional outbox, so e-mails are never lost and never sent for a rolled-back claim.</span><span lang="vi"><b>Tác vụ phụ tin cậy:</b> transactional outbox, nên email không bao giờ mất và không bao giờ gửi cho lượt giành đã bị rollback.</span></li>
         <li><span lang="en"><b>Operable:</b> rolling deploys with smoke test and automatic rollback, Prometheus alerts, daily backups with a tested 15 s restore, runbooks, 11 ADRs.</span><span lang="vi"><b>Vận hành được:</b> rolling deploy có smoke test và tự rollback, cảnh báo Prometheus, backup hằng ngày đã thử khôi phục (15 giây), runbook, 11 ADR.</span></li>
       </ul>
+
+      <figure class="shot wide">
+        <a class="zoom" href="assets/demo-live-claim-trimmed.gif"><img src="assets/demo-live-claim-trimmed.gif" alt="A colleague claims a shift on another device and this screen updates by itself" width="1280" height="720" loading="lazy"></a>
+        <figcaption><span lang="en">A claim on one device updates every other screen live, across two backend instances (WebSocket fanned out through Redis).</span><span lang="vi">Giành ca trên một máy, mọi màn hình khác cập nhật ngay, xuyên qua hai backend (WebSocket phát qua Redis).</span></figcaption>
+      </figure>
 
       <div class="gallery">
         <figure class="shot"><a class="zoom" href="assets/staff-open-shifts.png"><img src="assets/staff-open-shifts.png" alt="Open shifts for staff with live slot meters" width="1280" height="800" loading="lazy"></a><figcaption><span lang="en">Staff: open shifts, live slots</span><span lang="vi">Nhân viên: ca còn trống, suất trực tiếp</span></figcaption></figure>

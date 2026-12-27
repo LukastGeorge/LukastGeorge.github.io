@@ -69,7 +69,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     // 0 waiting, 1 answered "full", 2 booked, 3 booked beyond the limit
-    const colours = ['#ffffff', css.getPropertyValue('--navy-line'), css.getPropertyValue('--won'), css.getPropertyValue('--over')];
+    const colours = [css.getPropertyValue('--on-ink'), css.getPropertyValue('--ink-line'), css.getPropertyValue('--won'), css.getPropertyValue('--over')];
     for (let i = 0; i < USERS; i++) {
       const s = states[i];
       ctx.fillStyle = colours[s];
@@ -127,7 +127,7 @@
   document.getElementById('replay').addEventListener('click', () => run(still));
   window.addEventListener('resize', draw);
   new MutationObserver(() => { draw(); say(); }).observe(root, { attributeFilter: ['data-lang', 'data-theme'] });
-  run(still);
+  run(true); // show the result at rest; the race plays when somebody asks for it
 })();
 
 // ---- contact form: opens a draft in the visitor's e-mail app. Nothing leaves the page before that.
