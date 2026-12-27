@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nguyen Duy Truong · Backend Java &amp; DevOps/DevSecOps</title>
-  <meta name="description" content="Backend Java and DevOps/DevSecOps intern candidate. ShiftGrab: 1,000 users, 50 slots, zero overbooking. GuardGate: a secure-by-default API gateway with a signed, scanned supply chain.">
+  <meta name="description" content="Backend Java and DevOps/DevSecOps. ShiftGrab: 1,000 users, 50 slots, zero overbooking. GuardGate: a secure-by-default API gateway with a signed, scanned supply chain.">
   <meta property="og:title" content="Nguyen Duy Truong · Backend Java & DevOps/DevSecOps">
   <meta property="og:description" content="Spring Boot, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Trivy, Semgrep, cosign.">
   <meta property="og:image" content="assets/staff-open-shifts.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236e1c2e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="main.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
 <!-- Icons: Simple Icons (CC0) and Lucide (ISC). See assets/THIRD_PARTY.md -->
@@ -63,7 +63,6 @@
       <a href="#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
       <a href="#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
       <a href="#skills"><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></a>
-      <a href="#how"><span lang="en">How I work</span><span lang="vi">Cách làm việc</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
     </nav>
     <div class="tools">
@@ -79,7 +78,7 @@
     <div class="wrap hero-grid">
       <div class="intro">
         <h1><span lang="en">Nguyen Duy Truong</span><span lang="vi">Nguyễn Duy Trường</span></h1>
-        <p class="role"><span lang="en">Backend Java and DevOps/DevSecOps intern candidate</span><span lang="vi">Ứng viên thực tập Backend Java và DevOps/DevSecOps</span></p>
+        <p class="role"><span lang="en">Backend Java and DevOps/DevSecOps</span><span lang="vi">Backend Java và DevOps/DevSecOps</span></p>
         <p class="lede">
           <span lang="en">I build backend services that stay correct under contention, and pipelines that fail the build instead of
             trusting good intentions.</span>
@@ -276,29 +275,6 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
         <div><dt>DevSecOps</dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-trivy"/></svg>Trivy</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg>OWASP ZAP</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>CodeQL</li><li>Semgrep</li><li>Gitleaks</li><li>cosign</li><li>SBOM</li></ul></dd></div>
         <div><dt><span lang="en">Testing &amp; observability</span><span lang="vi">Kiểm thử &amp; giám sát</span></dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-junit5"/></svg>JUnit 5</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-k6"/></svg>k6</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-prometheus"/></svg>Prometheus</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-grafana"/></svg>Grafana</li><li>Mockito</li><li>Testcontainers</li><li>Playwright</li></ul></dd></div>
       </dl>
-    </div>
-  </section>
-
-  <!-- HOW I WORK -->
-  <section class="wrap" id="how">
-    <h2><span lang="en">How I work</span><span lang="vi">Cách làm việc</span></h2>
-    <div class="how">
-      <div>
-        <h3><span lang="en">Decide on paper first</span><span lang="vi">Quyết định trên giấy trước</span></h3>
-        <p><span lang="en">One-pager, requirements, design, then code. Every significant choice is an Architecture Decision Record with the options I rejected and why.</span><span lang="vi">One-pager, yêu cầu, thiết kế, rồi mới code. Mỗi lựa chọn quan trọng là một Architecture Decision Record, ghi cả phương án đã loại và lý do.</span></p>
-      </div>
-      <div>
-        <h3><span lang="en">Measure before changing</span><span lang="vi">Đo trước khi sửa</span></h3>
-        <p><span lang="en">Load tests checked against the database, not just HTTP codes. The ShiftGrab fix came from measuring pool waits, not from guessing.</span><span lang="vi">Test tải được đối chiếu với database, không chỉ nhìn mã HTTP. Cách sửa của ShiftGrab đến từ việc đo thời gian chờ pool, không phải đoán.</span></p>
-      </div>
-      <div>
-        <h3><span lang="en">Prove every claim</span><span lang="vi">Chứng minh mọi khẳng định</span></h3>
-        <p><span lang="en">If a README says a control exists, a test or a CI gate checks it. GuardGate even tests that its docs only mention files that exist.</span><span lang="vi">README nói có một biện pháp bảo vệ thì phải có test hoặc cổng CI kiểm tra nó. GuardGate còn test để tài liệu chỉ nhắc tới file có thật.</span></p>
-      </div>
-      <div>
-        <h3><span lang="en">Small, reviewable changes</span><span lang="vi">Thay đổi nhỏ, dễ review</span></h3>
-        <p><span lang="en">Feature branches, Conventional Commits, pull requests with required checks. No secrets in code, logs or history.</span><span lang="vi">Nhánh theo tính năng, Conventional Commits, pull request có check bắt buộc. Không có secret trong code, log hay lịch sử git.</span></p>
-      </div>
     </div>
   </section>
 
