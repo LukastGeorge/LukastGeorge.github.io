@@ -165,6 +165,7 @@ h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.18; }
 
 /* Skills: title on the left, content on the right */
 .band { border-top: 1px solid var(--line); }
+#services { border-bottom: 1px solid var(--line); }
 .band .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 1rem 4rem; align-items: start; }
 .band .wrap { padding-block: clamp(4rem, 8vw, 6.5rem); }
 .band .sub { grid-column: 1; font-size: .97rem; margin: 0; }
@@ -177,6 +178,15 @@ h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.18; }
 .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem 1.6rem; }
 .skills li { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); }
 .skills .ic { width: 16px; height: 16px; color: var(--accent); }
+
+.offers { grid-column: 2; grid-row: 1 / span 3; list-style: none; margin: 0; padding: 0; }
+.offers li { padding: 0 0 1.75rem; }
+.offers li + li { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.offers li:last-child { padding-bottom: 0; }
+.offers h3 { font-size: 1.2rem; letter-spacing: 0; }
+.offers p { margin: .6rem 0 0; max-width: 40rem; }
+.offers .with { font-size: .94rem; color: var(--muted); }
+.invite p { margin: 0 0 1.5rem; max-width: 36rem; font-size: 1.1rem; }
 
 /* Contact */
 #contact { background: var(--ink); color: var(--on-ink); padding: clamp(4rem, 8vw, 6.5rem) 0; }
@@ -216,8 +226,8 @@ h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.18; }
 
 @media (max-width: 960px) {
   .sim, .band .wrap, #contact .wrap, .about .wrap { grid-template-columns: minmax(0, 1fr); }
-  .skills, .letter { grid-column: 1; grid-row: auto; }
-  .skills { margin-top: 1rem; }
+  .skills, .offers, .letter { grid-column: 1; grid-row: auto; }
+  .skills, .offers { margin-top: 1rem; }
   .pipeline ol { grid-template-columns: 1fr; }
   .pipeline ol > li { padding: 0 0 1.4rem 1.75rem; }
   .pipeline ol > li::before { left: 4px; right: auto; top: 10px; bottom: -10px; width: 1px; height: auto; }
@@ -225,10 +235,11 @@ h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.18; }
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 2.5rem); }
-  html { scroll-padding-top: 112px; }
+  html { scroll-padding-top: 0; }
+  .top { position: static; }
   .bar { flex-wrap: wrap; gap: 0 1rem; padding: .4rem 0 .2rem; }
   .brand { margin-right: auto; }
-  nav { order: 3; width: 100%; margin: 0; gap: 0; justify-content: space-between; }
+  nav { order: 3; width: 100%; margin: 0 0 .5rem; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.25rem 3rem; }
   .frame { order: -1; justify-self: start; width: 200px; padding: 8px; }
   .stats { gap: 1rem; }
