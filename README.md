@@ -37,7 +37,7 @@ Or paste `cv/resume.tex` into Overleaf and set Menu > Compiler to XeLaTeX.
 
 ## After changing styles.css or main.js
 
-Raise the number in `styles.css?v=2` and `main.js?v=2` in `index.html`. Browsers keep the old files for a while, and a new
+Raise the number in `styles.css?v=…` and `main.js?v=…` in `index.html`. Browsers keep the old files for a while, and a new
 page with an old stylesheet looks broken.
 
 ## Preview
