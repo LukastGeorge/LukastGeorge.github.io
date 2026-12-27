@@ -11,8 +11,8 @@
   <meta property="og:image" content="assets/staff-open-shifts.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314243f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
 <!-- Icons: Simple Icons (CC0) and Lucide (ISC). See assets/THIRD_PARTY.md -->
@@ -65,7 +65,7 @@
     </nav>
     <div class="tools">
       <button type="button" class="pill" id="lang-toggle" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
-      <button type="button" class="pill" id="theme-toggle" aria-label="Light / dark"><svg class="ic" aria-hidden="true"><use href="#i-sun-moon"/></svg></button>
+      <button type="button" class="pill" id="theme-toggle" aria-label="Light / dark"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-sun-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -84,9 +84,9 @@
             thay vì tin vào thiện chí. Sinh viên Kỹ thuật phần mềm, Trường Đại học Gia Định (GDU), dự kiến tốt nghiệp 2028.</span>
         </p>
         <div class="cta">
-          <a class="btn primary" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span lang="en">Contact me</span><span lang="vi">Liên hệ</span></a>
-          <a class="btn" href="cv/resume.pdf"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span lang="en">Resume (PDF)</span><span lang="vi">CV (PDF, tiếng Anh)</span></a>
-          <a class="btn" href="https://github.com/LukastGeorge" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn primary" href="#contact"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg><span lang="en">Contact me</span><span lang="vi">Liên hệ</span></a>
+          <a class="btn" href="cv/resume.pdf"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-file-text"/></svg><span lang="en">Resume (PDF)</span><span lang="vi">CV (PDF, tiếng Anh)</span></a>
+          <a class="btn" href="https://github.com/LukastGeorge" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
         <canvas id="crowd" role="img" aria-label="1,000 requests"></canvas>
         <div class="slots" id="slots" aria-hidden="true"></div>
         <p class="outcome"><b id="booked">0</b><span id="verdict" aria-live="polite"></span></p>
-        <button type="button" class="replay" id="replay"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span lang="en">Run again</span><span lang="vi">Chạy lại</span></button>
+        <button type="button" class="replay" id="replay"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span lang="en">Run again</span><span lang="vi">Chạy lại</span></button>
         <p class="note"><span lang="en">Simulated in your browser. The real k6 run against ShiftGrab, on two backend instances, booked exactly 50.</span><span lang="vi">Mô phỏng ngay trong trình duyệt. Lần chạy k6 thật với ShiftGrab, trên hai backend, đặt đúng 50 suất.</span></p>
       </div>
     </div>
@@ -127,7 +127,7 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
               trên nhiều server cùng lúc.</span>
           </p>
         </div>
-        <a class="btn small" href="https://github.com/LukastGeorge/shiftgrab" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span lang="en">View code</span><span lang="vi">Xem mã nguồn</span></a>
+        <a class="btn small" href="https://github.com/LukastGeorge/shiftgrab" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg><span lang="en">View code</span><span lang="vi">Xem mã nguồn</span></a>
       </div>
       <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>Spring Modulith</li><li>PostgreSQL</li><li>Redis</li><li>Keycloak</li><li>Angular</li><li>Docker</li><li>Nginx</li><li>GitHub Actions</li><li>k6</li><li>Playwright</li></ul>
 
@@ -191,7 +191,7 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
               README đều có test hoặc cổng CI chứng minh, đối chiếu với OWASP Top 10.</span>
           </p>
         </div>
-        <a class="btn small" href="https://github.com/LukastGeorge/guardgate" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span lang="en">View code</span><span lang="vi">Xem mã nguồn</span></a>
+        <a class="btn small" href="https://github.com/LukastGeorge/guardgate" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg><span lang="en">View code</span><span lang="vi">Xem mã nguồn</span></a>
       </div>
       <ul class="tags"><li>Java 21</li><li>Spring Boot 3</li><li>Spring Cloud Gateway</li><li>PostgreSQL</li><li>Redis</li><li>Helm</li><li>Kubernetes (k3d)</li><li>Semgrep</li><li>Gitleaks</li><li>Trivy</li><li>cosign</li><li>OWASP ZAP</li></ul>
 
@@ -238,12 +238,12 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
       <h2><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></h2>
       <p class="sub"><span lang="en">Each one is used in the code, tests or pipelines of the projects above.</span><span lang="vi">Mỗi kỹ năng đều được dùng thật trong code, test hoặc pipeline của các dự án trên.</span></p>
       <dl class="skills">
-        <div><dt>Backend Java</dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-openjdk"/></svg>Java 21</li><li><svg class="ic" aria-hidden="true"><use href="#i-springboot"/></svg>Spring Boot</li><li><svg class="ic" aria-hidden="true"><use href="#i-springsecurity"/></svg>Spring Security</li><li><svg class="ic" aria-hidden="true"><use href="#i-spring"/></svg>Spring Cloud Gateway</li><li><svg class="ic" aria-hidden="true"><use href="#i-spring"/></svg>Spring Modulith</li><li><svg class="ic" aria-hidden="true"><use href="#i-hibernate"/></svg>Spring Data JPA</li><li>REST</li><li>WebSocket</li></ul></dd></div>
-        <div><dt><span lang="en">Data</span><span lang="vi">Dữ liệu</span></dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-postgresql"/></svg>PostgreSQL</li><li><svg class="ic" aria-hidden="true"><use href="#i-redis"/></svg>Redis</li><li><svg class="ic" aria-hidden="true"><use href="#i-flyway"/></svg>Flyway</li><li>Redisson</li><li>Transactions</li><li>Constraints</li></ul></dd></div>
-        <div><dt><span lang="en">Security</span><span lang="vi">Bảo mật</span></dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-keycloak"/></svg>Keycloak</li><li><svg class="ic" aria-hidden="true"><use href="#i-jsonwebtokens"/></svg>JWT (RS256)</li><li><svg class="ic" aria-hidden="true"><use href="#i-owasp"/></svg>OWASP Top 10</li><li>OAuth2 / OIDC</li><li>Rate limiting</li><li>CSP</li></ul></dd></div>
-        <div><dt>DevOps</dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-docker"/></svg>Docker, Compose</li><li><svg class="ic" aria-hidden="true"><use href="#i-kubernetes"/></svg>Kubernetes</li><li><svg class="ic" aria-hidden="true"><use href="#i-helm"/></svg>Helm</li><li><svg class="ic" aria-hidden="true"><use href="#i-nginx"/></svg>Nginx</li><li><svg class="ic" aria-hidden="true"><use href="#i-githubactions"/></svg>GitHub Actions</li><li><svg class="ic" aria-hidden="true"><use href="#i-linux"/></svg>Linux</li></ul></dd></div>
-        <div><dt>DevSecOps</dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-trivy"/></svg>Trivy</li><li><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>OWASP ZAP</li><li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>CodeQL</li><li>Semgrep</li><li>Gitleaks</li><li>cosign</li><li>SBOM</li></ul></dd></div>
-        <div><dt><span lang="en">Testing &amp; observability</span><span lang="vi">Kiểm thử &amp; giám sát</span></dt><dd><ul><li><svg class="ic" aria-hidden="true"><use href="#i-junit5"/></svg>JUnit 5</li><li><svg class="ic" aria-hidden="true"><use href="#i-k6"/></svg>k6</li><li><svg class="ic" aria-hidden="true"><use href="#i-prometheus"/></svg>Prometheus</li><li><svg class="ic" aria-hidden="true"><use href="#i-grafana"/></svg>Grafana</li><li>Mockito</li><li>Testcontainers</li><li>Playwright</li></ul></dd></div>
+        <div><dt>Backend Java</dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-openjdk"/></svg>Java 21</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-springboot"/></svg>Spring Boot</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-springsecurity"/></svg>Spring Security</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-spring"/></svg>Spring Cloud Gateway</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-spring"/></svg>Spring Modulith</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-hibernate"/></svg>Spring Data JPA</li><li>REST</li><li>WebSocket</li></ul></dd></div>
+        <div><dt><span lang="en">Data</span><span lang="vi">Dữ liệu</span></dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-postgresql"/></svg>PostgreSQL</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-redis"/></svg>Redis</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-flyway"/></svg>Flyway</li><li>Redisson</li><li>Transactions</li><li>Constraints</li></ul></dd></div>
+        <div><dt><span lang="en">Security</span><span lang="vi">Bảo mật</span></dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-keycloak"/></svg>Keycloak</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-jsonwebtokens"/></svg>JWT (RS256)</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-owasp"/></svg>OWASP Top 10</li><li>OAuth2 / OIDC</li><li>Rate limiting</li><li>CSP</li></ul></dd></div>
+        <div><dt>DevOps</dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-docker"/></svg>Docker, Compose</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-kubernetes"/></svg>Kubernetes</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-helm"/></svg>Helm</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-nginx"/></svg>Nginx</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-githubactions"/></svg>GitHub Actions</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-linux"/></svg>Linux</li></ul></dd></div>
+        <div><dt>DevSecOps</dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-trivy"/></svg>Trivy</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg>OWASP ZAP</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>CodeQL</li><li>Semgrep</li><li>Gitleaks</li><li>cosign</li><li>SBOM</li></ul></dd></div>
+        <div><dt><span lang="en">Testing &amp; observability</span><span lang="vi">Kiểm thử &amp; giám sát</span></dt><dd><ul><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-junit5"/></svg>JUnit 5</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-k6"/></svg>k6</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-prometheus"/></svg>Prometheus</li><li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-grafana"/></svg>Grafana</li><li>Mockito</li><li>Testcontainers</li><li>Playwright</li></ul></dd></div>
       </dl>
     </div>
   </section>
@@ -279,10 +279,10 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
         <p><span lang="en">I am looking for a Backend Java or DevOps/DevSecOps internship. Pick a channel, or write to me here.</span><span lang="vi">Mình đang tìm vị trí thực tập Backend Java hoặc DevOps/DevSecOps. Bạn chọn một kênh bên dưới, hoặc viết cho mình ngay tại đây.</span></p>
       </div>
       <ul class="channels">
-        <li><a href="mailto:truongnguyen150706@gmail.com"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><b>Email</b><span class="handle">truongnguyen150706<wbr>@gmail.com</span></a></li>
-        <li><a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/" rel="noopener"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></span><b>LinkedIn</b><span class="handle">truong-nguyen-8101703b9</span></a></li>
-        <li><a href="https://github.com/LukastGeorge" rel="noopener"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></span><b>GitHub</b><span class="handle">LukastGeorge</span></a></li>
-        <li><a href="cv/resume.pdf"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><b><span lang="en">Resume</span><span lang="vi">CV</span></b><span class="handle"><span lang="en">PDF, one page</span><span lang="vi">PDF, một trang, tiếng Anh</span></span></a></li>
+        <li><a href="mailto:truongnguyen150706@gmail.com"><span class="badge"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg></span><b>Email</b><span class="handle">truongnguyen150706<wbr>@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/" rel="noopener"><span class="badge"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-linkedin"/></svg></span><b>LinkedIn</b><span class="handle">truong-nguyen-8101703b9</span></a></li>
+        <li><a href="https://github.com/LukastGeorge" rel="noopener"><span class="badge"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg></span><b>GitHub</b><span class="handle">LukastGeorge</span></a></li>
+        <li><a href="cv/resume.pdf"><span class="badge"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-file-text"/></svg></span><b><span lang="en">Resume</span><span lang="vi">CV</span></b><span class="handle"><span lang="en">PDF, one page</span><span lang="vi">PDF, một trang, tiếng Anh</span></span></a></li>
       </ul>
 
       <!-- Nothing is sent from this page: the form opens a draft in the visitor's e-mail app. -->
@@ -292,8 +292,8 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
         <div class="field wide"><label for="f-subject"><span lang="en">Subject</span><span lang="vi">Tiêu đề</span></label><input id="f-subject" name="subject" maxlength="120" required aria-describedby="e-subject"><p class="err" id="e-subject"></p></div>
         <div class="field wide"><label for="f-message"><span lang="en">Message</span><span lang="vi">Nội dung</span></label><textarea id="f-message" name="message" rows="6" maxlength="1500" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
         <div class="actions wide">
-          <button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span lang="en">Send by e-mail</span><span lang="vi">Gửi qua email</span></button>
-          <button type="button" class="btn" id="copy-letter"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="label"><span lang="en">Copy message</span><span lang="vi">Sao chép nội dung</span></span></button>
+          <button type="submit" class="btn primary"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-send"/></svg><span lang="en">Send by e-mail</span><span lang="vi">Gửi qua email</span></button>
+          <button type="button" class="btn" id="copy-letter"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span class="label"><span lang="en">Copy message</span><span lang="vi">Sao chép nội dung</span></span></button>
         </div>
         <p class="live wide" id="letter-status" role="status"></p>
       </form>
@@ -303,6 +303,6 @@ WHERE id = ? AND booked &lt; max;</code><code data-code="naive" hidden>if (shift
 
 <footer class="wrap foot"><span lang="en">© 2026 Nguyen Duy Truong. Static page, no tracking.</span><span lang="vi">© 2026 Nguyễn Duy Trường. Trang tĩnh, không theo dõi người xem.</span></footer>
 
-<dialog id="viewer"><form method="dialog"><button aria-label="Close / Đóng"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form><img alt=""><p></p></dialog>
+<dialog id="viewer"><form method="dialog"><button aria-label="Close / Đóng"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button></form><img alt=""><p></p></dialog>
 </body>
 </html>
