@@ -1,7 +1,7 @@
 # Portfolio + Resume
 
 Static one-page portfolio (English / Tiếng Việt) and a one-page classic serif resume, focused on Backend Java and
-DevOps/DevSecOps. No build step, no libraries, no tracking.
+DevOps/DevSecOps. No build step, no JavaScript libraries, no tracking.
 
 ## Files
 
@@ -9,8 +9,8 @@ DevOps/DevSecOps. No build step, no libraries, no tracking.
 |---|---|
 | `index.html` | Portfolio content, both languages side by side (`<span lang="en">` / `<span lang="vi">`) |
 | `styles.css` | Layout, light and dark themes |
-| `main.js` | Language (EN/VI) and theme toggles |
-| `assets/` | Screenshots copied from ShiftGrab and GuardGate |
+| `main.js` | Language (EN/VI) and theme toggles, flash sale simulation, contact form (opens a `mailto:` draft, no server), screenshot viewer |
+| `assets/` | Screenshots copied from ShiftGrab and GuardGate, self-hosted fonts; licences in `assets/THIRD_PARTY.md` |
 | `cv/resume.tex` | The resume in LaTeX. Compile with **XeLaTeX** (needed for the Vietnamese name), e.g. on Overleaf |
 | `cv/resume.html` | Same text and layout in HTML, used to print a PDF without LaTeX |
 | `cv/resume.pdf` | Printed from `resume.html` |
