@@ -10,9 +10,18 @@
   <meta property="og:description" content="Spring Boot, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Trivy, Semgrep, cosign.">
   <meta property="og:image" content="assets/staff-open-shifts.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236e1c2e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
+  <script>
+    // Before the first paint: saved theme, and the "motion" class that every animation depends on
+    (function (d) {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+      d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+    })(document.documentElement);
+  </script>
   <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="main.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="main.js?v=7" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
 <!-- Icons: Simple Icons (CC0) and Lucide (ISC). See assets/THIRD_PARTY.md -->
@@ -93,8 +102,8 @@
           <a class="btn" href="https://github.com/LukastGeorge" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         </div>
         <dl class="stats">
-          <div><dt>277</dt><dd><span lang="en">automated tests in ShiftGrab</span><span lang="vi">test tự động trong ShiftGrab</span></dd></div>
-          <div><dt>10</dt><dd><span lang="en">CI gates in GuardGate</span><span lang="vi">cổng CI trong GuardGate</span></dd></div>
+          <div><dt data-count="277">277</dt><dd><span lang="en">automated tests in ShiftGrab</span><span lang="vi">test tự động trong ShiftGrab</span></dd></div>
+          <div><dt data-count="10">10</dt><dd><span lang="en">CI gates in GuardGate</span><span lang="vi">cổng CI trong GuardGate</span></dd></div>
           <div><dt>0</dt><dd><span lang="en">overbooked slots, 1,000 users</span><span lang="vi">suất bị vượt, 1.000 người giành</span></dd></div>
         </dl>
       </div>

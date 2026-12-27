@@ -1,10 +1,16 @@
-// Language and theme toggles, flash sale simulation, contact form, screenshot viewer. No libraries, no tracking.
+// Language and theme toggles, flash sale simulation, contact form, screenshot viewer, motion. No libraries, no tracking.
 (() => {
   const root = document.documentElement;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: not remembered */ } },
   };
+
+  // cross-fade the whole page when the language or theme changes, where the browser can
+  function change(apply) {
+    if (document.startViewTransition && root.classList.contains('motion')) document.startViewTransition(apply);
+    else apply();
+  }
 
   // ---- language: ?lang=vi|en, then the saved choice, then the browser language
   const titles = {
@@ -23,7 +29,7 @@
   document.getElementById('lang-toggle').addEventListener('click', () => {
     const next = root.dataset.lang === 'vi' ? 'en' : 'vi';
     store.set('lang', next);
-    setLang(next);
+    change(() => setLang(next));
   });
 
   // ---- theme: saved choice, otherwise follow the OS setting
@@ -31,8 +37,9 @@
   root.dataset.theme = store.get('theme') || (prefersDark ? 'dark' : 'light');
 
   document.getElementById('theme-toggle').addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    store.set('theme', root.dataset.theme);
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    store.set('theme', next);
+    change(() => { root.dataset.theme = next; });
   });
 })();
 
@@ -127,7 +134,14 @@
   document.getElementById('replay').addEventListener('click', () => run(still));
   window.addEventListener('resize', draw);
   new MutationObserver(() => { draw(); say(); }).observe(root, { attributeFilter: ['data-lang', 'data-theme'] });
-  run(true); // show the result at rest; the race plays when somebody asks for it
+  run(true); // the result at rest; the race plays once when it scrolls into view, then on request
+  if (root.classList.contains('motion')) {
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      run(false);
+    }, { threshold: .6 }).observe(canvas);
+  }
 })();
 
 // ---- contact form: opens a draft in the visitor's e-mail app. Nothing leaves the page before that.
@@ -213,4 +227,51 @@
     viewer.showModal();
   }));
   viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+})();
+
+// ---- motion: content settles in once as it is reached, the menu marks the current section
+(() => {
+  const root = document.documentElement;
+
+  // menu: works with or without motion
+  const links = new Map([...document.querySelectorAll('nav a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const current = links.get(e.target.id === 'skills' ? 'about' : e.target.id);
+    links.forEach((a) => { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main > section[id]').forEach((s) => spy.observe(s));
+
+  if (!root.classList.contains('motion')) return;
+
+  const settle = '.about h2, .about p, .about dl > div, .band h2, .band .sub, .skills > div, .offers li, #projects > h2, .project-head, '
+    + '.project > .tags, .sim, .cols > div, .auth h4, .auth li, .project > .points li, .pipeline h4, .invite, .contact-head, .channels li, .field, .actions, figcaption';
+  document.querySelectorAll(settle).forEach((el) => el.classList.add('settle'));
+  document.querySelectorAll('.shot .zoom').forEach((el) => el.classList.add('unveil'));
+  document.querySelectorAll('.pipeline ol > li').forEach((li, i) => li.style.setProperty('--i', i));
+
+  // things that arrive together follow each other by a short step
+  const arrive = new IntersectionObserver((entries) => {
+    let step = 0;
+    entries.forEach((e) => {
+      const passed = e.boundingClientRect.bottom < 0;
+      if (!e.isIntersecting && !passed) return;
+      arrive.unobserve(e.target);
+      e.target.style.setProperty('--delay', passed ? '0ms' : `${Math.min(step++, 7) * 70}ms`);
+      e.target.classList.add('in');
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+  document.querySelectorAll('.settle, .unveil, .pipeline ol').forEach((el) => arrive.observe(el));
+
+  // hero numbers count up once
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = Number(el.dataset.count), start = performance.now() + 650;
+    el.textContent = '0';
+    const tick = (now) => {
+      const t = Math.min(Math.max((now - start) / 1100, 0), 1);
+      el.textContent = Math.round(end * (1 - (1 - t) ** 3));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 })();
